@@ -444,6 +444,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1058132300}
   - component: {fileID: 1058132301}
+  - component: {fileID: 1058132302}
   m_Layer: 0
   m_Name: LevelGenerator
   m_TagString: Untagged
@@ -482,11 +483,23 @@ MonoBehaviour:
   platformPrefabs:
   - {fileID: 6058970767340815413, guid: ded2ce4b3e923264d8cd5885de210535, type: 3}
   - {fileID: 4388324676165949130, guid: b07cf2c28940bec40a65e7b6cfa5904a, type: 3}
-  minX: -2.2
-  maxX: 2.2
+  bonusCreator: {fileID: 1058132302}
   minYGap: 2.2
   maxYGap: 3.5
   SpawnAheadDistance: 12
+  basicPlatformSpawnChance: 0.9
+--- !u!114 &1058132302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058132299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 738ce2466448f044f966c78e8da8ef60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BonusCreator
 --- !u!1 &1429835596
 GameObject:
   m_ObjectHideFlags: 0

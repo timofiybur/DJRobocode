@@ -1,3 +1,4 @@
+using UnityEditor.Build.Content;
 using UnityEngine;
 
 public class LevelGenerator : MonoBehaviour
@@ -7,19 +8,25 @@ public class LevelGenerator : MonoBehaviour
     private Transform playerT;
     [SerializeField]
     private GameObject[] platformPrefabs;
+    [SerializeField]
+    private BonusCreator bonusCreator;
 
     [Header("Spawn Area")]
-    [SerializeField]
-    private float minX = -2.2f;
-    [SerializeField]
-    private float maxX = 2.2f;
     [SerializeField]
     private float minYGap = 2.2f;
     [SerializeField]
     private float maxYGap = 3.5f;
     [SerializeField]
     private float SpawnAheadDistance = 8f;
+
+    [Header("Variables:")]
+    [SerializeField]
+    private float basicPlatformSpawnChance = 0.9f;
+
     private float HighestY;
+    private float minX = -2.2f;
+    private float maxX = 2.2f;
+    
     private Camera mainCam;
     
     private void Start()
@@ -27,6 +34,8 @@ public class LevelGenerator : MonoBehaviour
         mainCam = Camera.main;
         float baseY = playerT.position.y;
         HighestY = baseY - 2f;
+
+        CalculateSpawnBoundsX();
 
         SpawnUntil(baseY + SpawnAheadDistance);
     }
@@ -58,17 +67,24 @@ public class LevelGenerator : MonoBehaviour
 
             Instantiate(platformPrefabs[GetPlatformIndex()], new Vector3(randomX, HighestY, 0f), Quaternion.identity);
 
+            bonusCreator.TrySpawn(platform.transform);
+
             safetyCounter++;
         }
     }
 
     private int GetPlatformIndex()
     {
-        var chance = Random.Range(0f, 1f);
-        if (chance < 0.1f)
-        {
-            return 1;
-        }
-        return 0;
+      if (platformPrefabs.Length == 1) return 0;
+      if (Random.value < basicPlatformSpawnChance) return 0;
+        
+      return Random.Range(1, platformPrefabs.Length);
+    }
+
+    private void CalculateSpawnBoundsX()
+    {
+        float halfWidth = mainCam.orthographicSize * mainCam.aspect;
+        minX = -halfWidth;
+        maxX = halfWidth;
     }
 }
