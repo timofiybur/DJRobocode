@@ -14,7 +14,7 @@ public class Player : MonoBehaviour
 
     private float directionX = 0f;
     private float screenWidth;
-
+    
     private void Start()
     {
         rb = new Rigidbody2D();
@@ -23,7 +23,7 @@ public class Player : MonoBehaviour
 
     private void OnMove(InputValue input)
     {
-        directionX = input.Get<Vector2>().x;
+       directionX = input.Get<Vector2>().x;
     }
 
     private void FixedUpdate()

@@ -6,7 +6,7 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField]
     private Transform playerT;
     [SerializeField]
-    private GameObject platformPrefab;
+    private GameObject[] platformPrefabs;
 
     [Header("Spawn Area")]
     [SerializeField]
@@ -14,11 +14,11 @@ public class LevelGenerator : MonoBehaviour
     [SerializeField]
     private float maxX = 2.2f;
     [SerializeField]
-    private float minYGap = 1f;
+    private float minYGap = 2.2f;
     [SerializeField]
-    private float maxYGap = 1.5f;
+    private float maxYGap = 3.5f;
     [SerializeField]
-    private float SpawnAheadDistance = 12f;
+    private float SpawnAheadDistance = 8f;
     private float HighestY;
     private Camera mainCam;
     
@@ -34,8 +34,8 @@ public class LevelGenerator : MonoBehaviour
 
     private void Update()
     {
-        if (platformPrefab == null) { return; }
-        float topEdge = Camera.main.transform.position.x + Camera.main.orthographicSize;
+        if (platformPrefabs == null) { return; }
+        float topEdge = mainCam.transform.position.y + mainCam.orthographicSize;
 
         float desiredTop = topEdge + SpawnAheadDistance;
         if (HighestY < topEdge)
@@ -56,10 +56,19 @@ public class LevelGenerator : MonoBehaviour
             HighestY += Random.Range(safeMinGap, safeMaxGap);
             float randomX = Random.Range(minX, maxX);
 
-            Instantiate(platformPrefab, new Vector3(randomX, HighestY, 0f), Quaternion.identity);
+            Instantiate(platformPrefabs[GetPlatformIndex()], new Vector3(randomX, HighestY, 0f), Quaternion.identity);
 
             safetyCounter++;
         }
     }
-}
 
+    private int GetPlatformIndex()
+    {
+        var chance = Random.Range(0f, 1f);
+        if (chance < 0.1f)
+        {
+            return 1;
+        }
+        return 0;
+    }
+}
